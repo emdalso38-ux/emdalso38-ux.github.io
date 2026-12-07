@@ -8,65 +8,150 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
     <script src="https://unpkg.com/d3@5.9.1/dist/d3.min.js"></script>
     <script src="https://unpkg.com/intersection-observer@0.5.1/intersection-observer.js"></script>
-    <script src="../stickyfill.min.js"></script>
-    <script src="../scrollama.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <nav class="nav" aria-label="Main">
-  <a class="logo" href="#home" aria-label="Back to top"></a>
-  <ul>
-    <li><a href="#Home">Home</a></li>
-    <li><a href="#Section 2">Section 2</a></li>
-    <li><a href="#Section 3">Section 3</a></li>
-    <li><a href="#Section 4">Section 4</a></li>
-  </ul>
-</nav>
+     <!-- Sticky nav -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="Home"><img src="images/logo2.png" alt="Gluten Free Certified Icon"></a>
 
-<section id="Home">
-    <p>I don't have much of the site coded as I am currently working on the prototype in figma. I want to try and play around with scrollama.js to add some more motion to the data visualization. </p>
-    <p>What is working is I can read through the documentation and figure out how to implement the scripts. What I am struggling with is figuring out what to copy and paste over that way it works and also customize it to my liking. </p>
+       <button type="button" class="nav__burger" id="nav-button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
 
+      <nav class="nav__links">
+        <a href="#hero">Home</a>
+        <a href="#about">Introduction</a>
+        <a href="#stats">Statistics</a>
+        <a href="#stages">Stages</a>
+        <a href="#references">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <img class = "hero__image" src="images/backgroundHero.jpg" alt="Background image for the hero section - Pathology image">
+    <h1 class="hero__title">Celiac Disease: A Data Visualization</h1>
+  </section>
+
+  <!-- Typed content + map -->
+  <section class="split container" id="about">
+    <div class="split__text">
+      <div class="block">
+        <h2>Introduction</h2>
+        <div class="columns">
+          <p>Celiac disease is a genetic autoimmune disorder triggered when there is a consumption of gluten, a protein found in wheat, barley, and rye. The immune system reacts to gluten by attacking the small intestine causing a variety of symptoms effecting the entire body.</p>
+          <p>It is important to note that if someone is diagnosed early and follows a strict gluten-free diet, they can manage or eliminate the symptoms effectively and reduce the risk of complications.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Causes</h2>
+        <div class="columns">
+          <p>Since it is genetic a person must have one or both of a gene called HLA-DQ2 or HLA-DQ8. With about 30% of the population carrying one or both genes, only 1% go on to develop the disease. The factors of why this is, are still currently unknown.</p>
+          <p>In order to confirm the diagnosis a upper endoscopy with a biopsy is performed and evaluated. There is still no cure for this disease, except following a strict gluten-free diet to avoid further damage. If diagnosed early, following a gluten free diet should eliminate all symptoms and the small intestine will gradually heal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="split__visual">
+    <figure>
+      <img src="images/villi.png" alt="Image of the lining of the small intestine: normal villi on the left is healthy and villi damaged by celiac disease is on the right and is flattended">
+      <figcaption><em>Figure 1:</em> Pathology from <a href="https://www.researchgate.net/figure/Normal-duodenal-mucosa-A-B-and-the-range-of-mucosal-injury-encountered-in-celiac_fig1_313270364">researchgate.net</a></figcaption>
+      <figcaption>A and B is considered normal and C-F shows the mucosal injury from Celiac Disease </figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <!-- Chart + typed content -->
+   <div class = "feature-band" >
+  <section class="feature step container" id="stats" tabindex="-1" aria-label="Diagnosis by age and gender">
+    <div class="feature__visual">
+      <button class="arrow arrow--up" aria-label="Previous Chart">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V5M7 14l9-9 9 9"/></svg>
+</button>
+      <div class="chart-wrap">
+        <canvas id="ageChart" role="img" aria-label="Stacked bar chart of celiac diagnosis counts by age group and gender."></canvas>
+        </div>
+      <button class="arrow arrow--down" aria-label="Next Chart">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M7 18l9 9 9-9"/></svg>
+</button>
+    </div>
+
+    <article class="card">
+      <h2>Statistics</h2>
+      <p>Similarly to other autoimmune diseases, celiac disease is more frequently diagnosed in females than in males. Women that go undiagnosed could have bone loss and osteoporosis as a concern escpecially those after mennopause. Addtionally reproductive issues could occur in undisagnosed women as well.</p>
+      <p>This dataset is from the Wageningen University & Research Biotechnology Department</p>
+    </article>
+  </section>
+
+  <!-- Step 2 (new) -->
+<section class="feature step container" id="chart-2" tabindex="-1" aria-label="Symptom prevalence">
+  <div class="feature__visual">
+     <button class="arrow arrow--up" aria-label="Previous Chart">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V5M7 14l9-9 9 9"/></svg>
+  </button>
+    <select id="symptomSelect" aria-label="Choose a symptom"></select>
+<div class="chart-wrap">
+
+   <canvas id="symptomChart" role="img" aria-label="Pie chart of symptoms. A data table is available below the chart."></canvas>
+</div>
+      <button class="arrow arrow--down" aria-label="Next Chart">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M7 18l9 9 9-9"/></svg>
+  </button>
+  </div>
+  <article class="card">
+    <h2>Statistics - Symptom Prevalence</h2>
+    <p>The term "glutened" refers to when someone with celiac disease consumes gluten and experiences symptoms. Some common symptoms that can occur within a couple hours after consuming gluten are abdominal pain, frequent bowel movements, and bloating.</p>
+    <p>If someone continuesly consumes gluten, weight loss and malnutrition can occur as the body struggles to absorb nutrients that it needs. Because of this, stunted growth and poor development is observed in children patients.</p>
+    <p><em>PSS: Proportionate short stature DSS: Disproportionate short stature</em></p>
+  </article>
 </section>
 
-<section id="Section 2">
-  
+  </div>
+
+  <section class="stages" id="stages">
+    <section class="container pack" id="pack">
+  <h2>Intestinal Damage Stages</h2>
+  <p>Each circle is a group of diagnosed patients with each circle label representing a type of celiac disease. Click a circle to zoom in, and click the background to zoom out.
+     Marsh stage describes intestinal damage, from 0 (none) to 3c (most severe). </p>
+     <ul>
+        <li>Potential: Mild inflammation of the small intestine lining without full villous atrophy.</li>
+        <li>Latent: Normal small intestine lining &lpar;no villous atrophy&rpar;</li>
+        <li>Atypical: There is villous atrophy present with symptoms occuring outside the gut.</li>
+        <li>Silent: There is villous atrophy present but no gastrointestinal symptoms.</li>
+        <li>Typical: There is villous atrophy present with gastrointestinal symptoms.</li>
+     </ul>
+  <div id="circlePack"></div>
 </section>
+  </section>
 
-<section id="Section 3">
-  
-</section>
 
-<section id="Section 4">
- 
-</section>
+<footer class="footer" id="references">
+  <div class="footer__inner">
+    <h2>References</h2>
+    <p>Follow this link to view the references for the data and information presented.</p>
+    <a href="https://docs.google.com/document/d/1c-yNQ02iiwToqjQUgwpq3HvIuG5ntBMSxUJ29nJEZ0I/edit?usp=sharing"
+       class="button" target="_blank" rel="noopener">View references</a>
+  </div>
+</footer>
 
-<main>
 
-<section id="scrolly">
-        <article>
-          <div class="step" data-step="1">
-            <p>STEP 1</p>
-          </div>
-          <div class="step" data-step="2">
-            <p>STEP 2</p>
-          </div>
-          <div class="step" data-step="3">
-            <p>STEP 3</p>
-          </div>
-          <div class="step" data-step="4">
-            <p>STEP 4</p>
-          </div>
-        </article>
+</body>
+</html>
 
-        <figure>
-          <p>0</p>
-        </figure>
-      </section>
-      </main>
+
+
+
 
 
 
     
-</body>
-</html>
