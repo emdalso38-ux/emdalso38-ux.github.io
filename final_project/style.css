@@ -84,12 +84,13 @@ ul { margin: 0 0 1em 1.5rem; padding: 0; color: var(--muted); }
 
 /* Hamburger (hidden on desktop) */
 
+#nav-toggle { display: none;}
+
 .nav__toggle { display: none; }
 
 .nav__burger {
   display: none;
   background: none;
-  border: 0;
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
@@ -298,7 +299,6 @@ figcaption {
   }
   .nav__toggle:checked ~ .nav__links {
     max-height: 400px;
-    border-bottom: 1px solid var(--line);
   }
 
   /* Hero */
