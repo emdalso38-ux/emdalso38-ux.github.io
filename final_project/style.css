@@ -84,6 +84,8 @@ ul { margin: 0 0 1em 1.5rem; padding: 0; color: var(--muted); }
 
 /* Hamburger (hidden on desktop) */
 
+.nav__toggle { display: none; }
+
 .nav__burger {
   display: none;
   background: none;
